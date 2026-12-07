@@ -6,6 +6,10 @@
 <title>Platinum Marble Redesign</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow">
+<script>
+/* retry Drive (lh3) images that fail under load */
+document.addEventListener('error',e=>{const i=e.target;if(!(i instanceof HTMLImageElement)||!/lh3\.googleusercontent\.com/.test(i.src))return;const n=+(i.dataset.rt||0);if(n>=4)return;i.dataset.rt=n+1;const base=i.src.split('#')[0];setTimeout(()=>{i.src=base+'#r'+(n+1)},600*(n+1)*(1+Math.random()))},true);
+</script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
